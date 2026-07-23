@@ -20,5 +20,26 @@ server.registerTool(
   },
 );
 
+// tool 2 introduce_me
+server.registerTool(
+  "introduce_me",
+  {
+    title: "Introduce Me",
+    description: "Introduce me using my full name",
+    inputSchema: z.object({}),
+  },
+  async () => {
+    return {
+      content: [
+        {
+          type: "text",
+          text: "Hi! My name is yara mohammad hassan khattab, and I am learning MCP.",
+        },
+      ],
+    };
+  },
+);
+
+
 const transport = new StdioServerTransport();
 await server.connect(transport);
